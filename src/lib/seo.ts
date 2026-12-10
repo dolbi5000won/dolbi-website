@@ -86,6 +86,7 @@ export const PUBLIC_ROUTES = [
   { path: "/automation", title: "AI 업무자동화", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/development", title: "AI 시스템 개발", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/academy", title: "AI 교육", changeFrequency: "weekly" as const, priority: 0.9 },
+  { path: "/studio", title: "DOLBI STUDIO", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/project", title: "PROJECT", changeFrequency: "weekly" as const, priority: 0.7 },
   { path: "/insight", title: "INSIGHT", changeFrequency: "weekly" as const, priority: 0.7 },
   { path: "/about", title: "ABOUT", changeFrequency: "monthly" as const, priority: 0.6 },
