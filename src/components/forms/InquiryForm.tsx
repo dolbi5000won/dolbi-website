@@ -27,11 +27,13 @@ const initial = {
 type InquiryFormProps = {
   defaultType?: string;
   defaultProductionType?: string;
+  defaultSubject?: string;
 };
 
-export function InquiryForm({ defaultType, defaultProductionType }: InquiryFormProps) {
+export function InquiryForm({ defaultType, defaultProductionType, defaultSubject }: InquiryFormProps) {
   const [values, setValues] = useState({
     ...initial,
+    subject: defaultSubject ?? initial.subject,
     inquiry_type: INQUIRY_TYPE_OPTIONS.find(({ value }) => value === defaultType)?.value ?? initial.inquiry_type,
     production_type: STUDIO_PRODUCTION_TYPES.find(({ value }) => value === defaultProductionType)?.value ?? "",
   });

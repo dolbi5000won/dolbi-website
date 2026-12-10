@@ -1,5 +1,11 @@
 export const STUDIO_CHANNEL = "https://www.youtube.com/@dolbose";
 
+export const STUDIO_TOOL = {
+  name: "Dolbi Studio 2",
+  slug: "dolbi-studio-2",
+  inquirySubject: "Dolbi Studio 2 구매 문의",
+} as const;
+
 export const STUDIO_PRODUCTION_TYPES = [
   { value: "long-form", label: "유튜브 롱폼" },
   { value: "shorts", label: "유튜브 쇼츠" },

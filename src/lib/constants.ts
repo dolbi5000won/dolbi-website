@@ -24,6 +24,7 @@ export type NavItem = {
 export const STUDIO_NAV: NavItem[] = [
   { href: "/#portfolio", label: "포트폴리오" },
   { href: "/#services", label: "제작 서비스" },
+  { href: "/#studio-tool", label: "제작 도구" },
   { href: "/dolbi-ai", label: BRAND.name },
 ];
 

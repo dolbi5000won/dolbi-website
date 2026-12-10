@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { getPublicWorks, STUDIO_SHOWREEL_ID } from "@/lib/content/studio/portfolio";
-import { STUDIO_CHANNEL, STUDIO_PRODUCTION_TYPES, STUDIO_SERVICES, studioInquiryHref } from "@/lib/content/studio/services";
+import { STUDIO_CHANNEL, STUDIO_PRODUCTION_TYPES, STUDIO_SERVICES, STUDIO_TOOL, studioInquiryHref } from "@/lib/content/studio/services";
 import { buildPageMetadata } from "@/lib/seo";
 import { STUDIO_BRAND } from "@/lib/constants";
 import { StudioPortfolio, StudioReelButton, StudioShorts } from "./studio/portfolio";
@@ -99,6 +100,35 @@ export default function StudioPage() {
           ))}
         </ul>
       </Section>
+
+      <section id="studio-tool" aria-labelledby="studio-tool-title" className={styles.section}>
+        <div className={styles.product}>
+          <div>
+            <p className={styles.eyebrow}>AI 동영상 제작·편집 도구</p>
+            <h2 id="studio-tool-title" className={styles.heading} lang="en">{STUDIO_TOOL.name}</h2>
+            <p className={styles.copy}>유튜브 가로형 영상과 세로형 쇼츠를 만드는 AI 제작 도구입니다. 주제를 입력한 뒤 조사 결과를 확인하고, 장면별로 대본과 이미지를 편집해 영상으로 내보낼 수 있습니다.</p>
+            <ul className={styles.productFeatures}>
+              <li><strong>자료 조사</strong> · 뉴스·일반 웹·공식 자료를 검색하고 원문 링크를 확인합니다.</li>
+              <li><strong>장면 편집</strong> · 나레이션과 자막을 고치고, 장면 이미지를 개별 재생성하거나 내 이미지로 교체합니다.</li>
+              <li><strong>음성·자막</strong> · 목소리와 말하기 속도를 설정하고, 실제 나레이션 길이에 맞춰 자막을 만듭니다.</li>
+              <li><strong>영상 내보내기</strong> · 장면 전환과 배경음악을 적용한 결과를 미리 보고, 가로 1920×1080 또는 세로 1080×1920 MP4로 저장합니다.</li>
+            </ul>
+            <p className={styles.productRequirements}>PC 설치형 도구이며, AI 기능을 사용하려면 API 키 설정이 필요합니다.</p>
+            <Link className={styles.primary} href={`/contact?product=${STUDIO_TOOL.slug}#inquiry`}>
+              Dolbi Studio 2 구매 문의 <span aria-hidden>↗</span>
+            </Link>
+          </div>
+          <figure className={styles.productPreview}>
+            <Image
+              src="/studio/dolbi-studio-2.png"
+              alt="Dolbi Studio 2의 영상 제작 옵션, 대본 생성 설정과 결과 미리보기 화면"
+              width={1590}
+              height={722}
+              sizes="(min-width: 1280px) 650px, (min-width: 1024px) 55vw, 95vw"
+            />
+          </figure>
+        </div>
+      </section>
 
       <Section id="portfolio" title="Our Portfolio."><StudioPortfolio works={works} /></Section>
       <Section id="shorts" title="Small Screen. Big Impact."><StudioShorts works={works} /></Section>

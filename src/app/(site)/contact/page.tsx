@@ -6,6 +6,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionBlock } from "@/components/site/SectionBlock";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { CONTACT_PAGE } from "@/lib/content/contact";
+import { STUDIO_TOOL } from "@/lib/content/studio/services";
 import { FormMessage } from "@/components/forms/FormMessage";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -18,12 +19,14 @@ export const metadata: Metadata = buildPageMetadata({
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 async function PrefilledInquiry({ searchParams }: { searchParams: SearchParams }) {
-  const { type, productionType } = await searchParams;
-  const defaultType = typeof type === "string" ? type : undefined;
+  const { type, productionType, product } = await searchParams;
+  const productInquiry = product === STUDIO_TOOL.slug;
+  const defaultType = productInquiry ? "general" : typeof type === "string" ? type : undefined;
   const defaultProductionType = typeof productionType === "string" ? productionType : undefined;
+  const defaultSubject = productInquiry ? STUDIO_TOOL.inquirySubject : undefined;
   return (
-    <InquiryForm key={JSON.stringify([defaultType, defaultProductionType])}
-      defaultType={defaultType} defaultProductionType={defaultProductionType} />
+    <InquiryForm key={JSON.stringify([defaultType, defaultProductionType, defaultSubject])}
+      defaultType={defaultType} defaultProductionType={defaultProductionType} defaultSubject={defaultSubject} />
   );
 }
 
