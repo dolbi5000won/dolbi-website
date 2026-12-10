@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 
 const SERVICE_LINKS = MAIN_NAV.filter((item) =>
   ["/automation", "/development", "/academy"].includes(item.href),
-);
+).concat({ href: "/studio", label: "돌비스튜디오" });
 
 const EXPLORE_LINKS = MAIN_NAV.filter((item) =>
   ["/project", "/insight"].includes(item.href),

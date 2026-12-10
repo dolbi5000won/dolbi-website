@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { submitInquiry } from "@/app/actions/inquiry";
 import { FormMessage } from "@/components/forms/FormMessage";
 import { Button } from "@/components/ui/Button";
-import { INQUIRY_TYPE_OPTIONS } from "@/lib/validation/inquiry";
+import { INQUIRY_TYPE_OPTIONS, VIDEO_BUDGET_OPTIONS } from "@/lib/validation/inquiry";
+import { STUDIO_PRODUCTION_TYPES } from "@/lib/content/studio/services";
 
 const initial = {
   name: "",
@@ -14,6 +15,10 @@ const initial = {
   phone: "",
   inquiry_type: "enterprise_automation",
   subject: "",
+  production_type: "",
+  budget: "",
+  due_date: "",
+  reference_url: "",
   message: "",
   privacy_consent: false,
   website: "",
@@ -21,15 +26,14 @@ const initial = {
 
 type InquiryFormProps = {
   defaultType?: string;
+  defaultProductionType?: string;
 };
 
-export function InquiryForm({ defaultType }: InquiryFormProps) {
+export function InquiryForm({ defaultType, defaultProductionType }: InquiryFormProps) {
   const [values, setValues] = useState({
     ...initial,
-    inquiry_type:
-      INQUIRY_TYPE_OPTIONS.some((item) => item.value === defaultType)
-        ? (defaultType as string)
-        : initial.inquiry_type,
+    inquiry_type: INQUIRY_TYPE_OPTIONS.find(({ value }) => value === defaultType)?.value ?? initial.inquiry_type,
+    production_type: STUDIO_PRODUCTION_TYPES.find(({ value }) => value === defaultProductionType)?.value ?? "",
   });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [message, setMessage] = useState<{
@@ -38,6 +42,8 @@ export function InquiryForm({ defaultType }: InquiryFormProps) {
   } | null>(null);
   const [pending, startTransition] = useTransition();
   const [submitted, setSubmitted] = useState(false);
+  const submitting = useRef(false);
+  const video = values.inquiry_type === "video_production";
 
   function update<K extends keyof typeof values>(key: K, value: (typeof values)[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -45,30 +51,37 @@ export function InquiryForm({ defaultType }: InquiryFormProps) {
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setMessage(null);
     setFieldErrors({});
 
     startTransition(async () => {
-      const result = await submitInquiry({
-        ...values,
-        privacy_consent: values.privacy_consent ? true : undefined,
-      });
+      try {
+        const result = await submitInquiry({
+          ...values,
+          privacy_consent: values.privacy_consent ? true : undefined,
+        });
 
-      if (!result.ok) {
-        setFieldErrors(result.fieldErrors ?? {});
-        setMessage({ tone: "error", text: result.message });
-        return;
+        if (!result.ok) {
+          setFieldErrors(result.fieldErrors ?? {});
+          setMessage({ tone: "error", text: result.message });
+          return;
+        }
+
+        setSubmitted(true);
+        setValues(initial);
+        setMessage({
+          tone: "success",
+          text: result.emailStatus === "sent"
+            ? "상담이 접수되었습니다. 확인 메일을 보내드렸습니다."
+            : "상담이 접수되었습니다.",
+        });
+      } catch {
+        setMessage({ tone: "error", text: "접수 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요." });
+      } finally {
+        submitting.current = false;
       }
-
-      setSubmitted(true);
-      setValues(initial);
-      setMessage({
-        tone: "success",
-        text:
-          result.emailStatus === "skipped"
-            ? "상담이 접수되었습니다. (이메일 알림은 환경 설정 후 발송됩니다.)"
-            : "상담이 접수되었습니다. 확인 메일을 보내드렸습니다.",
-      });
     });
   }
 
@@ -109,7 +122,7 @@ export function InquiryForm({ defaultType }: InquiryFormProps) {
             required
           />
         </Field>
-        <Field label="회사명" error={fieldErrors.company?.[0]}>
+        <Field label={video ? "회사명 또는 채널명" : "회사명"} error={fieldErrors.company?.[0]}>
           <input
             name="company"
             autoComplete="organization"
@@ -129,7 +142,7 @@ export function InquiryForm({ defaultType }: InquiryFormProps) {
             required
           />
         </Field>
-        <Field label="연락처" required error={fieldErrors.phone?.[0]}>
+        <Field label="연락처" required={!video} error={fieldErrors.phone?.[0]}>
           <input
             type="tel"
             name="phone"
@@ -137,7 +150,7 @@ export function InquiryForm({ defaultType }: InquiryFormProps) {
             value={values.phone}
             onChange={(e) => update("phone", e.target.value)}
             className={inputClass}
-            required
+            required={!video}
           />
         </Field>
       </div>
@@ -157,7 +170,32 @@ export function InquiryForm({ defaultType }: InquiryFormProps) {
         </select>
       </Field>
 
-      <Field label="제목" required error={fieldErrors.subject?.[0]}>
+      {video ? (
+        <div className="grid gap-5 md:grid-cols-2">
+          <Field label="영상 제작 유형" required error={fieldErrors.production_type?.[0]}>
+            <select name="production_type" required className={inputClass} value={values.production_type}
+              onChange={(event) => update("production_type", event.target.value)}>
+              <option value="">제작 유형을 선택해 주세요</option>
+              {STUDIO_PRODUCTION_TYPES.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </Field>
+          <Field label="예상 제작 예산" error={fieldErrors.budget?.[0]}>
+            <select name="budget" className={inputClass} value={values.budget}
+              onChange={(event) => update("budget", event.target.value)}>
+              <option value="">예산 선택 (선택 사항)</option>
+              {VIDEO_BUDGET_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </Field>
+          <Field label="희망 납기일" error={fieldErrors.due_date?.[0]}>
+            <input type="date" name="due_date" className={inputClass} value={values.due_date}
+              onChange={(event) => update("due_date", event.target.value)} />
+          </Field>
+          <Field label="참고 영상 URL" error={fieldErrors.reference_url?.[0]}>
+            <input type="url" name="reference_url" className={inputClass} value={values.reference_url}
+              onChange={(event) => update("reference_url", event.target.value)} />
+          </Field>
+        </div>
+      ) : <Field label="제목" required error={fieldErrors.subject?.[0]}>
         <input
           name="subject"
           value={values.subject}
@@ -165,9 +203,9 @@ export function InquiryForm({ defaultType }: InquiryFormProps) {
           className={inputClass}
           required
         />
-      </Field>
+      </Field>}
 
-      <Field label="문의 내용" required error={fieldErrors.message?.[0]}>
+      <Field label={video ? "프로젝트 상세 내용" : "문의 내용"} required error={fieldErrors.message?.[0]}>
         <textarea
           name="message"
           rows={6}

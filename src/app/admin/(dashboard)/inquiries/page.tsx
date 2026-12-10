@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { InquiryStatusSelect } from "@/components/admin/InquiryStatusSelect";
 import { requireAdmin } from "@/lib/auth/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { INQUIRY_TYPE_OPTIONS } from "@/lib/validation/inquiry";
+import { INQUIRY_TYPE_OPTIONS, VIDEO_BUDGET_OPTIONS } from "@/lib/validation/inquiry";
 
 export const metadata: Metadata = {
   title: "상담 내역",
@@ -53,10 +53,18 @@ export default async function AdminInquiriesPage() {
                   <td className="px-4 py-3">
                     <p className="font-medium">{row.name}</p>
                     <p className="text-slate-500">{row.email}</p>
+                    {row.company && <p className="text-slate-500">{row.company}</p>}
                     <p className="text-slate-500">{row.phone}</p>
                   </td>
                   <td className="px-4 py-3">
                     <p className="font-medium">{row.subject}</p>
+                    {row.inquiry_type === "video_production" && (
+                      <dl className="mt-1 max-w-md break-all text-slate-600">
+                        {row.budget && <div><dt className="inline">예산 </dt><dd className="inline">{VIDEO_BUDGET_OPTIONS.find(([value]) => value === row.budget)?.[1]}</dd></div>}
+                        {row.due_date && <div><dt className="inline">희망 납기일 </dt><dd className="inline">{row.due_date}</dd></div>}
+                        {row.reference_url && <div><dt className="inline">참고 URL </dt><dd className="inline">{row.reference_url}</dd></div>}
+                      </dl>
+                    )}
                     <p className="mt-1 max-w-md whitespace-pre-wrap text-slate-600">
                       {row.message}
                     </p>

@@ -10,7 +10,8 @@ export type InquiryType =
   | "enterprise_automation"
   | "development"
   | "education"
-  | "general";
+  | "general"
+  | "video_production";
 
 export type InquiryStatus = "pending" | "in_progress" | "done" | "spam";
 
@@ -29,7 +30,11 @@ export type Database = {
           name: string;
           company: string | null;
           email: string;
-          phone: string;
+          phone: string | null;
+          production_type: string | null;
+          budget: string | null;
+          due_date: string | null;
+          reference_url: string | null;
           inquiry_type: InquiryType;
           subject: string;
           message: string;
@@ -42,7 +47,11 @@ export type Database = {
           name: string;
           company?: string | null;
           email: string;
-          phone: string;
+          phone: string | null;
+          production_type?: string | null;
+          budget?: string | null;
+          due_date?: string | null;
+          reference_url?: string | null;
           inquiry_type: InquiryType;
           subject: string;
           message: string;
@@ -55,7 +64,11 @@ export type Database = {
           name?: string;
           company?: string | null;
           email?: string;
-          phone?: string;
+          phone?: string | null;
+          production_type?: string | null;
+          budget?: string | null;
+          due_date?: string | null;
+          reference_url?: string | null;
           inquiry_type?: InquiryType;
           subject?: string;
           message?: string;

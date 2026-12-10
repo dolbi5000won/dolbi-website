@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionBlock } from "@/components/site/SectionBlock";
@@ -14,7 +15,19 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+async function PrefilledInquiry({ searchParams }: { searchParams: SearchParams }) {
+  const { type, productionType } = await searchParams;
+  const defaultType = typeof type === "string" ? type : undefined;
+  const defaultProductionType = typeof productionType === "string" ? productionType : undefined;
+  return (
+    <InquiryForm key={JSON.stringify([defaultType, defaultProductionType])}
+      defaultType={defaultType} defaultProductionType={defaultProductionType} />
+  );
+}
+
+export default function ContactPage({ searchParams }: { searchParams: SearchParams }) {
   const configured = isSupabaseConfigured();
 
   return (
@@ -62,7 +75,9 @@ export default function ContactPage() {
           </FormMessage>
         ) : null}
         <div className="mt-6 max-w-3xl rounded-2xl border border-line bg-white p-6 sm:p-8">
-          <InquiryForm />
+          <Suspense fallback={<p role="status">상담 양식을 불러오는 중입니다.</p>}>
+            <PrefilledInquiry searchParams={searchParams} />
+          </Suspense>
         </div>
       </SectionBlock>
     </>

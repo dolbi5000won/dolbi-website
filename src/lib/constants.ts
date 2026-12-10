@@ -21,6 +21,7 @@ export const MAIN_NAV: NavItem[] = [
   { href: "/automation", label: "AI 업무자동화" },
   { href: "/development", label: "AI 시스템 개발" },
   { href: "/academy", label: "AI 교육" },
+  { href: "/studio", label: "STUDIO" },
   { href: "/project", label: "PROJECT" },
   { href: "/insight", label: "INSIGHT" },
   { href: "/about", label: "ABOUT" },

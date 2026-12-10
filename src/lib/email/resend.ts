@@ -36,13 +36,13 @@ export async function sendMail(payload: MailPayload): Promise<MailResult> {
     });
 
     if (error) {
-      console.error("[email] send failed", error.message);
+      console.error("[email] send failed");
       return { sent: false, reason: "send_failed" };
     }
 
     return { sent: true };
-  } catch (error) {
-    console.error("[email] unexpected error", error);
+  } catch {
+    console.error("[email] unexpected error");
     return { sent: false, reason: "send_failed" };
   }
 }

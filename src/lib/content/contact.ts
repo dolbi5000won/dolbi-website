@@ -5,6 +5,11 @@ export const CONTACT_PAGE = {
     "기업 도입, 개발 프로젝트, 교육 문의 목적에 맞게 상담을 신청해 주세요.",
   types: [
     {
+      title: "영상 콘텐츠 제작",
+      description: "롱폼, 쇼츠, 릴스, AI 광고와 기업 홍보 영상 제작을 상담합니다.",
+      href: "/contact?type=video_production#inquiry",
+    },
+    {
       title: "기업 도입 상담",
       description:
         "AI 업무자동화 도입 범위, 우선순위, 파일럿 설계를 상담합니다.",
