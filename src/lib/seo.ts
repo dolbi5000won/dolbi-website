@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BRAND } from "@/lib/constants";
+import { BRAND, STUDIO_BRAND } from "@/lib/constants";
 
 export const SEO_KEYWORDS = [
   "기업 AI 업무자동화",
@@ -82,11 +82,11 @@ export function buildPageMetadata({
 }
 
 export const PUBLIC_ROUTES = [
-  { path: "/", title: `${BRAND.name} — ${BRAND.sloganEn}`, changeFrequency: "weekly" as const, priority: 1 },
+  { path: "/", title: STUDIO_BRAND.name, changeFrequency: "weekly" as const, priority: 1 },
+  { path: "/dolbi-ai", title: `${BRAND.name} — ${BRAND.sloganEn}`, changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/automation", title: "AI 업무자동화", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/development", title: "AI 시스템 개발", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/academy", title: "AI 교육", changeFrequency: "weekly" as const, priority: 0.9 },
-  { path: "/studio", title: "DOLBI STUDIO", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/project", title: "PROJECT", changeFrequency: "weekly" as const, priority: 0.7 },
   { path: "/insight", title: "INSIGHT", changeFrequency: "weekly" as const, priority: 0.7 },
   { path: "/about", title: "ABOUT", changeFrequency: "monthly" as const, priority: 0.6 },

@@ -3,9 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { BRAND, MAIN_NAV } from "@/lib/constants";
+import { AI_RESOURCES, AI_SERVICES, BRAND, STUDIO_BRAND, STUDIO_NAV } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
+import { studioInquiryHref } from "@/lib/content/studio/services";
+
+const aiNav = [
+  ...AI_SERVICES,
+  ...AI_RESOURCES,
+];
 
 export function Header() {
   const pathname = usePathname();
@@ -13,6 +19,10 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [navPath, setNavPath] = useState(pathname);
   const menuId = useId();
+  const studio = pathname === "/";
+  const nav = studio ? STUDIO_NAV : aiNav;
+  const inquiryHref = studio ? studioInquiryHref() : "/contact";
+  const inquiryLabel = studio ? "제작 문의" : "상담 신청";
 
   if (navPath !== pathname) {
     setNavPath(pathname);
@@ -53,12 +63,18 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="shrink-0" aria-label={`${BRAND.name} 홈`}>
-          <Logo />
-        </Link>
+        {studio ? (
+          <Link href="/" className="shrink-0 text-lg font-extrabold tracking-tight" aria-label={`${STUDIO_BRAND.name} 홈`}>
+            <span lang="en">{STUDIO_BRAND.name}<span className="text-violet-400" aria-hidden>.</span></span>
+          </Link>
+        ) : (
+          <Link href="/dolbi-ai" className="shrink-0" aria-label={`${BRAND.name} 홈`} aria-current={pathname === "/dolbi-ai" ? "page" : undefined}>
+            <Logo />
+          </Link>
+        )}
 
         <nav className="hidden items-center gap-0.5 lg:flex" aria-label="주요 메뉴">
-          {MAIN_NAV.filter((item) => item.href !== "/").map((item) => {
+          {nav.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
@@ -81,12 +97,16 @@ export function Header() {
               </Link>
             );
           })}
+          {!studio && (
+            // eslint-disable-next-line @next/next/no-html-link-for-pages -- Load the studio document's route-specific CSP.
+            <a href="/" className="rounded-full px-3.5 py-2 text-[13.5px] font-semibold text-white hover:text-brand-cyan" lang="en">{STUDIO_BRAND.name}</a>
+          )}
         </nav>
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:block">
-            <Button href="/contact" size="md" className="h-10">
-              상담 신청
+            <Button href={inquiryHref} size="md" className="h-10">
+              {inquiryLabel}
             </Button>
           </span>
 
@@ -128,26 +148,28 @@ export function Header() {
             className="mx-auto flex max-w-6xl flex-col px-5 py-4 sm:px-8"
             aria-label="모바일 메뉴"
           >
-            {MAIN_NAV.map((item, index) => {
+            {nav.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={`flex items-center gap-4 border-b border-white/[0.07] px-1 py-4 text-lg font-medium ${
                     active ? "text-white" : "text-white/70 hover:text-white"
                   }`}
                 >
-                  <span className="font-mono text-xs text-brand-cyan/70">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   {item.label}
                 </Link>
               );
             })}
-            <Button href="/contact" className="mt-6 w-full" size="lg">
-              상담 신청
+            {!studio && (
+              // eslint-disable-next-line @next/next/no-html-link-for-pages -- Load the studio document's route-specific CSP.
+              <a href="/" className="border-b border-white/[0.07] px-1 py-4 text-lg font-medium" lang="en">{STUDIO_BRAND.name}</a>
+            )}
+            <Button href={inquiryHref} className="mt-6 w-full" size="lg" onClick={() => setOpen(false)}>
+              {inquiryLabel}
             </Button>
           </nav>
         </div>

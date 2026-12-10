@@ -39,6 +39,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [{ source: "/studio", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       {
@@ -46,7 +49,7 @@ const nextConfig: NextConfig = {
         headers: securityHeaders(),
       },
       {
-        source: "/studio",
+        source: "/",
         headers: securityHeaders(true),
       },
     ];

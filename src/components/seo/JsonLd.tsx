@@ -1,8 +1,8 @@
-import { BRAND } from "@/lib/constants";
+import { BRAND, STUDIO_BRAND } from "@/lib/constants";
 import { absoluteUrl, SEO_KEYWORDS } from "@/lib/seo";
 
 export function OrganizationJsonLd() {
-  const url = absoluteUrl("/");
+  const url = absoluteUrl("/dolbi-ai");
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -27,8 +27,8 @@ export function WebSiteJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: BRAND.name,
-    description: BRAND.sloganKo,
+    name: STUDIO_BRAND.name,
+    description: STUDIO_BRAND.description,
     inLanguage: "ko-KR",
     ...(url ? { url } : {}),
   };
